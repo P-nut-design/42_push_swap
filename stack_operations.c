@@ -12,35 +12,74 @@
 
 #include "push_swap.h"
 
-void	swap(int *a, int size)
+void	swap(int *target, int *n)
 {
-	int	tmp;
+	int	top;
 
-	if (size < 2)
+	if (*n <= 1)
 		return ;
-	tmp = a[0];
-	a[0] = a[1];
-	a[1] = tmp;
+	top = target[0];
+	target[0] = target[1];
+	target[1] = top;
 }
 
-// void	push(int *src, int *dst, int size)
-// {
-// 	int tmp;
-// 	int i;
+void	push(int *src, int *dst, int *src_n, int *dst_n)
+{
+	int i;
+	int	src_top;
 
-// 	i = 0;
-// 	while (i < size)
-// 	{
-		
-// 	}
-// }
+	if (*src_n < 1)
+		return ;
+	src_top = src[0];
+	i = 0;
+	while (i < (*src_n - 1))
+	{
+		src[i] = src[i + 1];
+		i++;
+	}
+	(*src_n)--;
+	(*dst_n)++;
+	i = 0;
+	while (i < (*dst_n - 1))
+	{
+		dst[i + 1] = dst[i];
+		i++;
+	}
+	dst[0] = src_top;
+}
 
-// void	rotate(int *target, int size)
-// {
-// 	int	i;
-	
+void	rotate(int *target, int *n)
+{
+	int	i;
+	int top;
 
+	if (*n <= 1)
+		return ;
+	top = target[0];
+	i = 0;
+	while (i < (*n - 1))
+	{
+		target[i] = target[i + 1];
+		i++;
+	}
+	target[*n - 1] = top;
+}
 
+void	r_rotate(int *target, int *n)
+{
+	int	i;
+	int bottom;
 
-// }
+	if (*n <= 1)
+		return ;
+	bottom = target[*n - 1];
+	i = (*n - 1);
+	while (i > 0)
+	{
+		target[i] = target[i - 1];
+		i--;
+	}
+	target[0] = bottom;
+}
+
 
