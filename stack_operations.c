@@ -31,21 +31,21 @@ void	push(int *src, int *dst, int *src_n, int *dst_n)
 	if (*src_n < 1)
 		return ;
 	src_top = src[0];
+	(*src_n)--;
 	i = 0;
-	while (i < (*src_n - 1))
+	while (i < *src_n)
 	{
 		src[i] = src[i + 1];
 		i++;
 	}
-	(*src_n)--;
-	(*dst_n)++;
 	i = 0;
-	while (i < (*dst_n - 1))
+	while (i < *dst_n)
 	{
-		dst[i + 1] = dst[i];
+		dst[(*dst_n) - i] = dst[((*dst_n) - i) - 1];
 		i++;
 	}
 	dst[0] = src_top;
+	(*dst_n)++;
 }
 
 void	rotate(int *target, int *n)
@@ -81,5 +81,3 @@ void	r_rotate(int *target, int *n)
 	}
 	target[0] = bottom;
 }
-
-
