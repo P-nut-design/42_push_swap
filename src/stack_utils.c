@@ -25,13 +25,24 @@ t_stack *create_new_stack()
 	return (stack);
 }
 
-void	push_top(t_stack *stack, t_node *node)
+int	is_sorted(t_stack *stack)
 {
-	if (!stack || !node)
-		return ;
-	node->next = stack->top;
-	stack->top = node;
-    stack->size += 1;
+	t_node	*n1;
+	t_node	*n2;
+
+	n1 = stack->top;
+	while (n1)
+	{
+		n2 = n1->next;
+		while (n1->next)
+		{
+			if (n1->value > n2->value)
+				return (0);
+			n2 = n2->next;
+		}
+		n1 = n1->next;
+	}
+	return (1);
 }
 
 t_node	*get_last_node(t_stack *stack)
@@ -40,10 +51,36 @@ t_node	*get_last_node(t_stack *stack)
 
 	if (!stack || !stack->top)
 		return (NULL);
-    ptr = stack->top->next;
+    ptr = stack->top;
 	while (ptr->next)
 		ptr = ptr->next;
 	return (ptr);
+}
+
+void	push_top(t_stack *stack, t_node *node)
+{
+	if (!stack || !node)
+		return ;
+	node->next = stack->top;
+	stack->top = node;
+	stack->size += 1;
+}
+
+void	push_back(t_stack *stack, t_node *node)
+{
+	t_node	*last;
+
+	if (!stack || !node)
+		return ;
+	if (!(stack->top))
+	{
+		stack->top = node;
+		stack->size += 1;
+		return ;
+	}
+	last = get_last_node(stack);
+	last->next = node;
+	stack->size += 1;
 }
 
 t_node	*pop_top(t_stack *stack)
