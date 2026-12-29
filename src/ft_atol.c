@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "../includes/push_swap.h"
 
 static int ft_isspace(int c)
 {
@@ -6,7 +6,7 @@ static int ft_isspace(int c)
 c == '\r' || c == '\t' || c == '\v');
 }
 
-int ft_atol(const char *nptr)
+long ft_atol(const char *nptr)
 {
     int i;
     long res;
