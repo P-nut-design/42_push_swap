@@ -18,9 +18,13 @@ typedef struct s_stack
 	int		size;
 }	t_stack;
 
+void result(t_stack *a, t_stack *b);
+void result_indices(t_stack *a, t_stack *b);
+
 t_node	*create_new_node(int value, int index);
 t_stack *create_new_stack();
 void	push_top(t_stack *stack, t_node *node);
+void	push_back(t_stack *stack, t_node *node);
 t_node	*pop_top(t_stack *stack);
 t_node	*get_last_node(t_stack *stack);
 void	free_stack(t_stack *stack);
@@ -40,9 +44,10 @@ void	r_rotate_a(t_stack *stack_a);
 void	r_rotate_b(t_stack *stack_b);
 void	r_rotate_ab(t_stack *stack_a, t_stack *stack_b);
 char	**ft_split(char const *s, char c);
-int		is_valid_number(char *s)
-int		is_integer(long nb)
-int		has_duplicate(t_stack *stack);
+long 	ft_atol(const char *nptr);
+int		is_valid_number(char *s);
+int		is_integer(long nb);
+int		has_duplicate(t_stack *stack, int value);
 
 
 #endif
