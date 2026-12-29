@@ -39,5 +39,10 @@ void	rotate_ab(t_stack *stack_a, t_stack *stack_b);
 void	r_rotate_a(t_stack *stack_a);
 void	r_rotate_b(t_stack *stack_b);
 void	r_rotate_ab(t_stack *stack_a, t_stack *stack_b);
+char	**ft_split(char const *s, char c);
+int		is_valid_number(char *s)
+int		is_integer(long nb)
+int		has_duplicate(t_stack *stack);
+
 
 #endif

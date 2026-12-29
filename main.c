@@ -10,84 +10,82 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "includes/push_swap.h"
 
-void result(int *a, int *b, int *a_n, int *b_n, int size)
+void result(t_stack *a, t_stack *b)
 {
+	int max;
 	int i;
+	t_node *a_node;		
+	t_node *b_node;
 
+	if (a->size > b->size)
+		max = a->size;
+	else
+		max = b->size;
+	a_node = a->top;
+	b_node = b->top;
 	i = 0;
 	printf("---------\n| a | b |\n---------\n");
-	while (i < size)
+	while (i < max)
 	{
-		if (i >= *a_n && i < *b_n)
-			printf("|   | %d |\n", b[i]);
-		else if (i >= *b_n && i < *a_n)
-			printf("| %d |   |\n", a[i]);
-		else if (i >= *a_n - 1 && i >= *b_n)
-			printf("|   |   |\n");
+		if (!a_node && !b_node)
+		{
+			printf("yes\n");
+		}
+		else if (!a_node)
+		{
+			printf("| x | %d |\n", b_node->value);
+			b_node = b_node->next;
+		}
+		else if (!b_node)
+		{
+			printf("| %d | x |\n", a_node->value);
+			a_node = a_node->next;
+		}
 		else
-			printf("| %d | %d |\n", a[i], b[i]);
+		{
+			printf("| %d | %d |\n", a_node->value, b_node->value);
+			a_node = a_node->next;
+			b_node = b_node->next;
+		}
 		i++;
 	}
 	printf("---------\n");
-	printf("count a: %d\n", *a_n);
-	printf("count b: %d\n", *b_n);
+	printf("count a: %d\n", a->size);
+	printf("count b: %d\n", b->size);
 	printf("\n\n");
 }
 
 
 int main()
 {
-	int a_n = 5;
-	int b_n = 0;
-	int a[] = {1, 2, 3, 4 ,5};
-	int b[5];
-	int size = 5;
+	t_stack *a;
+	t_stack *b;
 
-	push(a, b, &a_n, &b_n);
-	result(a, b, &a_n, &b_n, size);
-	push(a, b, &a_n, &b_n);
-	result(a, b, &a_n, &b_n, size);
-	push(a, b, &a_n, &b_n);
-	result(a, b, &a_n, &b_n, size);
-	push(a, b, &a_n, &b_n);
-	result(a, b, &a_n, &b_n, size);
-	push(a, b, &a_n, &b_n);
-	result(a, b, &a_n, &b_n, size);
-	push(a, b, &a_n, &b_n);
-	result(a, b, &a_n, &b_n, size);
-	push(b, a, &b_n, &a_n);
-	result(a, b, &a_n, &b_n, size);
-	r_rotate(b, &b_n);
-	result(a, b, &a_n, &b_n, size);
-	r_rotate(b, &b_n);
-	result(a, b, &a_n, &b_n, size);
-	push(a, b, &a_n, &b_n);
-	result(a, b, &a_n, &b_n, size);
-	push(a, b, &a_n, &b_n);
-	result(a, b, &a_n, &b_n, size);
-	r_rotate(a, &a_n);
-	result(a, b, &a_n, &b_n, size);
-	rotate(b, &b_n);
-	result(a, b, &a_n, &b_n, size);
-	push(b, a, &b_n, &a_n);
-	result(a, b, &a_n, &b_n, size);
-	push(b, a, &b_n, &a_n);
-	result(a, b, &a_n, &b_n, size);
-	swap(a, &a_n);
-	result(a, b, &a_n, &b_n, size);
-	push(b, a, &b_n, &a_n);
-	result(a, b, &a_n, &b_n, size);
-	swap(a, &a_n);
-	result(a, b, &a_n, &b_n, size);
-
-	// rotate(a, &n);
-	// i = 0;
-	// while (i < n)
-	// {
-	// 	printf("%d\n", a[i++]);
-	// }
-	// printf("count: %d\n", n);
-	// printf("---------\n");
+	a = create_new_stack();
+	b = create_new_stack();
+	result(a, b);
+	push_top(a, create_new_node(1, 1));
+	push_top(a, create_new_node(2, 2));
+	push_top(a, create_new_node(3, 3));
+	push_top(a, create_new_node(4, 4));
+	push_top(a, create_new_node(5, 5));
+	result(a, b);
+	push_b(b, a);
+	result(a, b);
+	push_b(b, a);
+	result(a, b);
+	swap_ab(a, b);
+	result(a, b);
+	rotate_ab(a, b);
+	result(a, b);
+	r_rotate_ab(a, b);
+	result(a, b);
+	push_a(a, b);
+	push_a(a, b);
+	push_a(a, b);
+	result(a, b);
+	
+	return (0);
 }
