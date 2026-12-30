@@ -1,5 +1,5 @@
 #include "../includes/push_swap.h"
-#include "../libft/libft.h"
+#include "../my_libft/libft.h"
 
 int	error_msg(void)
 {
@@ -7,7 +7,7 @@ int	error_msg(void)
 	return (0);
 }
 
-t_stack	*create_and_push(char **argv)
+static t_stack	*create_and_push(char **argv)
 {
 	t_stack	*stack;
 	char	**numbers;
@@ -32,7 +32,7 @@ t_stack	*create_and_push(char **argv)
 	return (stack);
 }
 
-void	assign_indices(t_stack *stack)
+static void	assign_indices(t_stack *stack)
 {
 	t_node	*node;
 	t_node	*ptr;
