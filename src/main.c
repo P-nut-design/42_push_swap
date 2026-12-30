@@ -74,7 +74,6 @@ int	main(int argc, char **argv)
 		return (error_msg());
 	b_stack = create_new_stack();
 	assign_indices(a_stack);
-	result(a_stack, b_stack);
-	result_indices(a_stack, b_stack);
+	selection_sort(a_stack, b_stack);
 	return (0);
 }

@@ -2,8 +2,6 @@
 
 float compute_disorder(t_stack *stack)
 {
-    int i;
-    int j;
     int mistakes;
     int total_pairs;
     t_node *node;
@@ -11,13 +9,11 @@ float compute_disorder(t_stack *stack)
 
     mistakes = 0;
     total_pairs = 0;
-    i = 0
     node = stack->top;
-    while (i < (stack->size))
+    while (node)
     {
-        j = i;
         next_node = node->next;
-        while (j < (stack->size))
+        while (next_node)
         {
             total_pairs += 1;
             if (node->value > next_node->value)

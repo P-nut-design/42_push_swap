@@ -13,6 +13,25 @@ t_node	*create_new_node(int value, int index)
 	return (node);
 }
 
+int	find_current_index(t_stack *stack, t_node *node)
+{
+	int				index;
+	t_node			*ptr;
+
+	if (!stack || !node)
+		return (-1);
+	index = 0;
+	ptr = stack->top;
+	while (ptr)
+	{
+		if (ptr->value == node->value)
+			return (index);
+		ptr = ptr->next;
+		index++;
+	}
+	return (-1);
+}
+
 t_stack *create_new_stack()
 {
 	t_stack *stack;
@@ -30,6 +49,8 @@ int	is_sorted(t_stack *stack)
 	t_node	*n1;
 	t_node	*n2;
 
+	if (!stack || !stack->top)
+		return (-1);
 	n1 = stack->top;
 	while (n1)
 	{
